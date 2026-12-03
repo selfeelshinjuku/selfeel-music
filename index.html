@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>selfeel music ｜ サロンから生まれた音楽レーベル</title>
+<meta name="description" content="西新宿のプライベートサロン「セルフィール新宿」の施術の現場から生まれた音楽レーベル、selfeel music。自然音とヒーリング音楽のページです。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f7f0e1;
+    --bg-soft:#f1e7d0;
+    --card:#fffdf6;
+    --ink:#4a382a;
+    --ink-soft:#7a6650;
+    --brown:#5b4636;
+    --brown-deep:#463527;
+    --sand:#e3b96f;
+    --sand-soft:#f3e3bd;
+    --line:#e0d0ae;
+    --night:#26304d;
+    --night-2:#1d2540;
+    --night-ink:#e9e2cf;
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#241b12;
+      --bg-soft:#2c2115;
+      --card:#312619;
+      --ink:#f0e5cd;
+      --ink-soft:#c9b48d;
+      --brown:#e3b96f;
+      --brown-deep:#f3e3bd;
+      --sand:#e3b96f;
+      --sand-soft:#4a3a22;
+      --line:#57452c;
+      color-scheme:dark;
+    }
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;
+    font-size:16px;
+    line-height:1.9;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mincho{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;}
+  .latin{font-family:"Cormorant Garamond",serif;letter-spacing:.14em;}
+  main{max-width:720px;margin:0 auto;padding:0 20px 72px;}
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+  button,[role="button"]{min-height:44px;}
+
+  /* ---------- hero ---------- */
+  .hero{padding:28px 0 8px;text-align:center;}
+  .hero-photo{
+    border-radius:18px;overflow:hidden;
+    border:1px solid var(--line);
+    box-shadow:0 10px 28px rgba(91,70,54,.14);
+  }
+  .hero-photo img{width:100%;height:auto;}
+  .hero-label{
+    margin:34px 0 0;font-size:.82rem;letter-spacing:.34em;color:var(--ink-soft);
+  }
+  h1{
+    margin:6px 0 0;font-weight:600;font-size:2.6rem;line-height:1.25;color:var(--brown-deep);
+    letter-spacing:.04em;
+  }
+  h1 .latin{font-size:2.9rem;font-weight:600;letter-spacing:.06em;}
+  .hero-sub{
+    margin:14px 0 0;font-size:1.12rem;color:var(--brown);font-weight:600;letter-spacing:.12em;
+  }
+  .hero-text{margin:22px auto 0;max-width:34em;text-align:left;font-size:.98rem;}
+  .hero-text p{margin:0 0 1em;}
+  .credit{
+    margin:26px 0 0;font-size:.85rem;color:var(--ink-soft);letter-spacing:.08em;
+  }
+  .credit .latin{font-size:1rem;color:var(--brown);}
+  .hero-nav{
+    margin:30px 0 0;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
+  }
+  .hero-nav a{
+    display:inline-flex;align-items:center;min-height:44px;padding:8px 20px;
+    border:1px solid var(--brown);border-radius:999px;text-decoration:none;
+    font-size:.9rem;color:var(--brown);background:transparent;
+  }
+  .hero-nav a:active{background:var(--sand-soft);}
+
+  /* ---------- sections ---------- */
+  section{margin-top:64px;}
+  .sec-head{text-align:center;margin-bottom:26px;}
+  .sec-head .latin{
+    display:block;font-size:.8rem;letter-spacing:.4em;color:var(--ink-soft);text-transform:uppercase;
+  }
+  .sec-head h2{
+    margin:8px 0 0;font-size:1.65rem;font-weight:600;color:var(--brown-deep);letter-spacing:.08em;
+  }
+  .sec-head .rule{
+    width:44px;height:2px;background:var(--sand);margin:16px auto 0;border-radius:2px;
+  }
+  .lead{max-width:36em;margin:0 auto 28px;font-size:.97rem;}
+  .lead p{margin:0 0 1em;}
+  .lead p:last-child{margin-bottom:0;}
+
+  /* ---------- player cards ---------- */
+  .track{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:20px 20px 18px;margin-bottom:16px;
+  }
+  .track-top{display:flex;gap:16px;align-items:flex-start;}
+  .play-btn{
+    flex:0 0 auto;width:56px;height:56px;min-height:56px;border-radius:50%;
+    border:none;background:var(--brown);color:#fdf6e3;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;padding:0;
+    box-shadow:0 4px 12px rgba(91,70,54,.25);
+  }
+  .play-btn svg{width:24px;height:24px;fill:currentColor;}
+  .play-btn .icon-pause{display:none;}
+  .track.playing .play-btn .icon-play{display:none;}
+  .track.playing .play-btn .icon-pause{display:block;}
+  .track-info{flex:1;min-width:0;}
+  .track-title{
+    margin:0;font-size:1.12rem;font-weight:600;color:var(--brown-deep);line-height:1.5;
+    display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+  }
+  .track-no{font-size:.8rem;color:var(--ink-soft);letter-spacing:.15em;}
+  .chip{
+    display:inline-block;font-size:.72rem;line-height:1;padding:5px 10px;border-radius:999px;
+    background:var(--sand-soft);color:var(--brown);letter-spacing:.06em;font-weight:600;
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans",sans-serif;
+  }
+  .track-desc{margin:6px 0 0;font-size:.9rem;color:var(--ink-soft);line-height:1.8;}
+  .wave{
+    display:flex;align-items:flex-end;gap:3px;height:26px;margin:16px 2px 10px;
+  }
+  .wave span{
+    flex:1;background:var(--line);border-radius:2px;min-height:4px;
+  }
+  .track.playing .wave span{
+    background:var(--sand);
+    animation:waveMove 1.15s ease-in-out infinite alternate;
+  }
+  @keyframes waveMove{from{transform:scaleY(.45);}to{transform:scaleY(1);}}
+  .progress{
+    height:22px;display:flex;align-items:center;cursor:pointer;
+  }
+  .progress-track{
+    flex:1;height:5px;border-radius:3px;background:var(--line);overflow:hidden;
+  }
+  .progress-fill{
+    height:100%;width:0%;background:var(--brown);border-radius:3px;
+  }
+  .times{
+    display:flex;justify-content:space-between;font-size:.78rem;color:var(--ink-soft);
+    font-variant-numeric:tabular-nums;margin-top:2px;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .track.playing .wave span{animation:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* ---------- scenes ---------- */
+  .scenes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px;}
+  .scene{
+    background:var(--bg-soft);border-radius:14px;padding:18px 16px;
+  }
+  .scene h3{margin:0 0 6px;font-size:1rem;font-weight:600;color:var(--brown-deep);}
+  .scene p{margin:0;font-size:.86rem;color:var(--ink-soft);line-height:1.8;}
+  @media (max-width:480px){.scenes{grid-template-columns:1fr;}}
+
+  /* ---------- 10min list ---------- */
+  .series-box{
+    margin-top:34px;background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:24px 22px;
+  }
+  .series-box h3{margin:0 0 4px;font-size:1.15rem;font-weight:600;color:var(--brown-deep);}
+  .series-box .note{margin:0 0 16px;font-size:.86rem;color:var(--ink-soft);}
+  .series-list{
+    list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 28px;
+  }
+  .series-list li{
+    padding:9px 2px;border-bottom:1px dashed var(--line);font-size:.93rem;
+    display:flex;gap:10px;align-items:baseline;
+  }
+  .series-list .n{font-size:.75rem;color:var(--ink-soft);letter-spacing:.1em;flex:0 0 1.6em;}
+  @media (max-width:560px){.series-list{grid-template-columns:1fr;}}
+
+  /* ---------- hotto switch card ---------- */
+  .night-card{
+    margin-top:34px;border-radius:18px;padding:30px 24px 28px;text-align:center;
+    background:linear-gradient(160deg,var(--night) 0%,var(--night-2) 100%);
+    color:var(--night-ink);
+  }
+  .night-card .moon{width:34px;height:34px;margin:0 auto 10px;fill:var(--sand);}
+  .night-card h3{margin:0;font-size:1.3rem;font-weight:600;letter-spacing:.06em;color:#f5edd8;}
+  .night-card p{margin:12px auto 0;max-width:30em;font-size:.92rem;line-height:1.9;color:#cfc7ae;}
+  .night-btn{
+    display:inline-flex;align-items:center;justify-content:center;min-height:52px;
+    margin-top:22px;padding:12px 30px;border-radius:999px;text-decoration:none;
+    border:1px solid var(--sand);color:var(--sand);font-size:.95rem;letter-spacing:.06em;
+  }
+  .night-btn:active{background:rgba(227,185,111,.15);}
+
+  /* ---------- healing ---------- */
+  .album{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:26px 22px 24px;
+  }
+  .album-photo{border-radius:12px;overflow:hidden;border:1px solid var(--line);}
+  .album-photo img{width:100%;height:auto;}
+  .album-body{margin-top:22px;}
+  .album-title{
+    margin:0;font-size:1.45rem;line-height:1.45;font-weight:600;color:var(--brown-deep);
+  }
+  .album-title .latin{display:block;font-size:1.05rem;letter-spacing:.18em;color:var(--ink-soft);margin-bottom:4px;}
+  .badge{
+    display:inline-block;margin-top:12px;font-size:.8rem;font-weight:700;letter-spacing:.1em;
+    color:var(--brown);border:1.5px solid var(--sand);border-radius:999px;padding:6px 16px;
+    background:var(--sand-soft);
+  }
+  .album-body p{font-size:.95rem;}
+  .use-chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px;padding:0;list-style:none;}
+  .use-chips li{
+    font-size:.83rem;background:var(--bg-soft);border-radius:999px;padding:7px 14px;color:var(--brown);
+  }
+  .vol-box{
+    margin-top:22px;background:var(--bg-soft);border-radius:14px;padding:20px 18px;
+  }
+  .vol-box h3{margin:0 0 8px;font-size:1.02rem;font-weight:600;color:var(--brown-deep);}
+  .vol-box p{margin:0;font-size:.9rem;color:var(--ink-soft);}
+  .vol-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+  .vol-chips span{
+    font-family:"Cormorant Garamond",serif;letter-spacing:.12em;font-size:.95rem;
+    border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 14px;color:var(--brown);
+  }
+
+  /* ---------- sound logo column ---------- */
+  .logo-column{
+    border:1px solid var(--line);border-radius:16px;padding:24px 22px;background:var(--card);
+    display:flex;gap:18px;align-items:flex-start;
+  }
+  .logo-column .bell{flex:0 0 auto;width:40px;height:40px;fill:var(--sand);margin-top:4px;}
+  .logo-column h3{margin:0 0 8px;font-size:1.08rem;font-weight:600;color:var(--brown-deep);}
+  .logo-column p{margin:0;font-size:.92rem;color:var(--ink-soft);}
+
+  /* ---------- closing ---------- */
+  .closing{margin-top:64px;text-align:center;}
+  .closing p{max-width:32em;margin:0 auto;font-size:.95rem;}
+  .cta-row{
+    margin-top:28px;display:flex;flex-direction:column;gap:12px;align-items:center;
+  }
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;min-height:56px;
+    width:100%;max-width:420px;padding:14px 28px;border-radius:999px;text-decoration:none;
+    font-size:1rem;font-weight:600;letter-spacing:.05em;
+  }
+  .btn-primary{background:var(--brown);color:#fdf6e3;box-shadow:0 5px 14px rgba(91,70,54,.25);}
+  @media (prefers-color-scheme: dark){.btn-primary{color:#2c2115;}}
+  .btn-ghost{border:1.5px solid var(--brown);color:var(--brown);background:transparent;}
+  footer{
+    margin-top:56px;padding-top:26px;border-top:1px solid var(--line);
+    text-align:center;font-size:.8rem;color:var(--ink-soft);line-height:2;
+  }
+  footer .latin{font-size:.95rem;color:var(--brown);letter-spacing:.2em;}
+</style>
+</head>
+<body>
+<main>
+
+  <!-- ===== ヒーロー ===== -->
+  <div class="hero">
+    <div class="hero-photo">
+      <img src="hero-nature.jpg" alt="朝の光が差す森の中を流れる小川の水彩イラスト" />
+    </div>
+    <p class="hero-label mincho">セルフィール新宿の音楽レーベル</p>
+    <h1><span class="latin">selfeel music</span></h1>
+    <p class="hero-sub mincho">サロンから生まれた音楽レーベル</p>
+    <div class="hero-text">
+      <p>selfeel music は、西新宿のプライベートリラクゼーション・ボディケアサロン「セルフィール新宿」の施術の現場から生まれた、小さな音楽レーベルです。</p>
+      <p>施術の時間にそっと寄り添う音を届けたい。そんな思いから、自然の音をそのままに録り、穏やかなヒーリング音楽を紡いできました。このページでは、その自然音とヒーリング音楽をご紹介します。どうぞ、ほっとひと息つく時間のおともに。</p>
+    </div>
+    <p class="credit">Produced by <span class="latin">Yo-Fuji with A.I.R.</span><br />レーベル：selfeel music（SFM）</p>
+    <nav class="hero-nav" aria-label="ページ内メニュー">
+      <a href="#nature">自然音の部屋</a>
+      <a href="#healing">ヒーリング音楽</a>
+      <a href="#soundlogo">サウンドロゴ</a>
+    </nav>
+  </div>
+
+  <!-- ===== 自然音の部屋 ===== -->
+  <section id="nature">
+    <div class="sec-head">
+      <span class="latin">Nature Sounds</span>
+      <h2 class="mincho">自然音の部屋</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="lead">
+      <p>小川のせせらぎ、静かな波、水琴窟の滴り、小鳥たちのさえずり。自然の音は、頑張りすぎた心とからだを、そっとほぐしてくれるように感じます。</p>
+      <p>まずは5分バージョンの5曲を、ここでそのままお聴きいただけます。気になる音の再生ボタンを押してみてください。</p>
+    </div>
+
+    <div id="tracks"></div>
+
+    <div class="scenes">
+      <div class="scene">
+        <h3 class="mincho">おやすみ前に</h3>
+        <p>眠りにつく前のひとときに。小さな音量で流すと、一日の終わりの静けさに寄り添います。</p>
+      </div>
+      <div class="scene">
+        <h3 class="mincho">お部屋の空気づくりに</h3>
+        <p>リビングや仕事部屋に、森や水辺の気配を。空間の雰囲気をやわらかく整えてくれます。</p>
+      </div>
+      <div class="scene">
+        <h3 class="mincho">音をそっと消したい場所に</h3>
+        <p>トイレなどの小さな空間に流すと、気になる音を自然の音でやさしく包んでくれます。</p>
+      </div>
+      <div class="scene">
+        <h3 class="mincho">ほっとひと息つきたいときに</h3>
+        <p>お茶をいれる時間、読書の時間に。深呼吸のおともにもおすすめです。</p>
+      </div>
+    </div>
+
+    <div class="series-box">
+      <h3 class="mincho">環境音シリーズ（10分バージョン）</h3>
+      <p class="note">1曲10分、全12曲のシリーズです。こちらはタイトルのご紹介のみとなります。</p>
+      <ul class="series-list">
+        <li><span class="n">01</span>小川のせせらぎ</li>
+        <li><span class="n">02</span>打ち寄せる静かな波</li>
+        <li><span class="n">03</span>小鳥たちのさえずり</li>
+        <li><span class="n">04</span>落ち着く焚き火</li>
+        <li><span class="n">05</span>秋の虫の音</li>
+        <li><span class="n">06</span>静かな雨音</li>
+        <li><span class="n">07</span>ホワイトノイズ</li>
+        <li><span class="n">08</span>水琴窟</li>
+        <li><span class="n">09</span>竹林のそよぎと風鈴</li>
+        <li><span class="n">10</span>ヒグラシの夕暮れ</li>
+        <li><span class="n">11</span>夜の森</li>
+        <li><span class="n">12</span>ピンクノイズ</li>
+      </ul>
+    </div>
+
+    <div class="night-card">
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.2A8.8 8.8 0 0 1 9.8 3.4a.6.6 0 0 0-.8-.8 10.4 10.4 0 1 0 12.4 12.4.6.6 0 0 0-.8-.8z"/></svg>
+      <h3 class="mincho">おやすみ前のほっとスイッチ</h3>
+      <p>寝る前に開く、セルフィールの小さな夜のページです。深呼吸のガイドと、今日を労わる一言、そしてこちらの自然音で、一日をそっと締めくくります。</p>
+      <a class="night-btn" data-link="hottoSwitch" href="https://selfeel-2026.jimdofree.com/" target="_blank" rel="noopener">ほっとスイッチを開く</a>
+    </div>
+  </section>
+
+  <!-- ===== ヒーリング音楽 ===== -->
+  <section id="healing">
+    <div class="sec-head">
+      <span class="latin">Healing Music</span>
+      <h2 class="mincho">ヒーリング音楽</h2>
+      <div class="rule"></div>
+    </div>
+
+    <div class="album">
+      <div class="album-photo">
+        <img src="healing-jacket.jpg" alt="アルバム「HEALING & NATURE SOUNDS」のジャケット。星空と海、朝日のイラスト" />
+      </div>
+      <div class="album-body">
+        <h3 class="album-title mincho">
+          <span class="latin">HEALING &amp; NATURE SOUNDS</span>
+          ヒーリング＆ネイチャーサウンズ
+        </h3>
+        <span class="badge">配信準備中</span>
+        <p>サロンの施術用BGMと自然音を一枚にまとめた、selfeel music のアルバムです。やわらかなメロディと自然の音が重なり合い、空間の空気を静かに整えてくれるような一枚を目指しました。</p>
+        <p>こんな場所や時間に寄り添う音楽です。</p>
+        <ul class="use-chips">
+          <li>サロンやカフェのBGMに</li>
+          <li>トイレの音消しに</li>
+          <li>ショップ入口の雰囲気づくりに</li>
+          <li>おうちでのくつろぎ時間に</li>
+        </ul>
+        <p>最初から最後まで通して聴くのも、気に入った1曲を繰り返して聴くのも。お店やお部屋の「いつもの音」として、長く寄り添えたらうれしいです。配信の準備が整いましたら、このページでお知らせします。</p>
+      </div>
+    </div>
+
+    <div class="vol-box">
+      <h3 class="mincho">サロンの施術用BGM ― HEALING MUSIC VOL.1〜4</h3>
+      <p>セルフィール新宿の施術用BGMとして制作した、ヒーリング音楽のシリーズです。クリスタルボウルやチベットベルの響き、波や小川の自然音を重ねたアンビエントな音楽を、VOL.1からVOL.4までの4作にまとめました。</p>
+      <div class="vol-chips" aria-hidden="true">
+        <span>VOL.1</span><span>VOL.2</span><span>VOL.3</span><span>VOL.4</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== サウンドロゴ ===== -->
+  <section id="soundlogo">
+    <div class="sec-head">
+      <span class="latin">Sound Logo</span>
+      <h2 class="mincho">小さな音のしるし</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="logo-column">
+      <svg class="bell" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a1 1 0 0 1 1 1v.3A6 6 0 0 1 18 9c0 2.4.7 3.9 1.3 4.9.3.5-.1 1.1-.7 1.1H5.4c-.6 0-1-.6-.7-1.1C5.3 12.9 6 11.4 6 9a6 6 0 0 1 5-5.7V3a1 1 0 0 1 1-1zm-2.3 15h4.6a2.3 2.3 0 0 1-4.6 0zM4.6 4.1a1 1 0 0 1 .2 1.4C3.9 6.6 3.5 7.7 3.5 9a1 1 0 1 1-2 0c0-1.8.6-3.4 1.7-4.7a1 1 0 0 1 1.4-.2zm14.8 0a1 1 0 0 1 1.4.2c1.1 1.3 1.7 2.9 1.7 4.7a1 1 0 1 1-2 0c0-1.3-.4-2.4-1.3-3.5a1 1 0 0 1 .2-1.4z"/></svg>
+      <div>
+        <h3 class="mincho">セルフィールのサウンドロゴ</h3>
+        <p>小鳥のさえずりに、透き通ったグラスチャイムの響きを重ねた、10秒ほどの小さな音のロゴがあります。人の声は入れず、朝の光のような清らかさだけを残しました。セルフィールの音楽や動画のはじまりに、そっと鳴る音です。耳にしたときは、「あ、セルフィールだ」と思い出していただけたらうれしいです。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 締め ===== -->
+  <div class="closing">
+    <p>音楽のページはここまでです。サロンでの施術やご予約については、セルフィール新宿のサイトをご覧ください。音とともに、穏やかな時間をお過ごしいただけますように。</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" data-link="salon" href="https://selfeel-2026.jimdofree.com/" target="_blank" rel="noopener">セルフィール新宿のサイトへ</a>
+      <a class="btn btn-ghost" data-link="reserve" href="https://ws.formzu.net/sfgen/S30830921/" target="_blank" rel="noopener">予約フォームへ</a>
+    </div>
+  </div>
+
+  <footer>
+    <span class="latin">selfeel music</span><br />
+    Produced by Yo-Fuji with A.I.R. ｜ selfeel music（SFM）<br />
+    セルフィール新宿 ― 西新宿のプライベートリラクゼーション・ボディケアサロン
+  </footer>
+
+</main>
+
+<audio id="audio" preload="none"></audio>
+
+<script>
+/* =========================================================
+   リンク設定 ― 差し替えはこの1か所だけ
+   hottoSwitch は「おやすみ前のほっとスイッチ」の公開先が
+   決まったら、そのURLに書き換えてください。
+   ========================================================= */
+var LINKS = {
+  salon: "https://selfeel-2026.jimdofree.com/",
+  reserve: "https://ws.formzu.net/sfgen/S30830921/",
+  hottoSwitch: "https://selfeel-2026.jimdofree.com/"
+};
+document.querySelectorAll("[data-link]").forEach(function (el) {
+  var key = el.getAttribute("data-link");
+  if (LINKS[key]) el.setAttribute("href", LINKS[key]);
+});
+
+/* ---------- 自然音トラック ---------- */
+var TRACKS = [
+  { no: "01", title: "小川のせせらぎ", src: "nature-01-stream.mp3",
+    desc: "清らかな水が岩のあいだを流れる音。耳を澄ますと、水のきらめきまで聞こえてくるようです。" },
+  { no: "02", title: "打ち寄せる静かな波", src: "nature-02-waves.mp3",
+    desc: "穏やかな浜辺に、寄せては返す波の音。呼吸のリズムと重ねて聴くのも心地よい一曲です。" },
+  { no: "03", title: "水琴窟", src: "nature-03-suikinkutsu.mp3",
+    desc: "庭園の水琴窟に滴る水の音が、涼やかに響きます。静けさの中の、小さな音楽です。" },
+  { no: "04", title: "小鳥たちのさえずり", src: "nature-04-birds.mp3",
+    desc: "朝の森で歌う小鳥たちの声。明るく軽やかな響きが、一日の始まりに寄り添います。" },
+  { no: "05", title: "小川のせせらぎと小鳥のさえずり", src: "nature-05-stream-birds.mp3",
+    desc: "小川の流れに小鳥の声が重なる、森の中のひととき。水と鳥、二つの自然の重なりをお楽しみください。" }
+];
+
+var audio = document.getElementById("audio");
+var container = document.getElementById("tracks");
+var current = -1;
+var cards = [];
+
+function fmt(sec) {
+  if (!isFinite(sec) || sec < 0) sec = 0;
+  var m = Math.floor(sec / 60);
+  var s = Math.floor(sec % 60);
+  return m + ":" + (s < 10 ? "0" : "") + s;
+}
+
+TRACKS.forEach(function (t, i) {
+  var card = document.createElement("article");
+  card.className = "track";
+  var bars = "";
+  for (var b = 0; b < 28; b++) {
+    var h = 6 + Math.round(18 * Math.abs(Math.sin(i * 3.1 + b * 0.85)));
+    var delay = (b % 7) * 0.13;
+    bars += '<span style="height:' + h + 'px;animation-delay:' + delay + 's"></span>';
+  }
+  card.innerHTML =
+    '<div class="track-top">' +
+      '<button class="play-btn" type="button" aria-label="' + t.title + 'を再生">' +
+        '<svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a.8.8 0 0 0 1.2.7l10-6.5a.8.8 0 0 0 0-1.4l-10-6.5A.8.8 0 0 0 8 5.5z"/></svg>' +
+        '<svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.4a.6.6 0 0 1 .6.6v12.8a.6.6 0 0 1-.6.6H7a.6.6 0 0 1-.6-.6V5.6A.6.6 0 0 1 7 5zm6.6 0H17a.6.6 0 0 1 .6.6v12.8a.6.6 0 0 1-.6.6h-3.4a.6.6 0 0 1-.6-.6V5.6a.6.6 0 0 1 .6-.6z"/></svg>' +
+      '</button>' +
+      '<div class="track-info">' +
+        '<h3 class="track-title mincho"><span class="track-no latin">' + t.no + '</span>' + t.title + '<span class="chip">5分</span></h3>' +
+        '<p class="track-desc">' + t.desc + '</p>' +
+      '</div>' +
+    '</div>' +
+    '<div class="wave" aria-hidden="true">' + bars + '</div>' +
+    '<div class="progress" role="slider" aria-label="再生位置" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><div class="progress-track"><div class="progress-fill"></div></div></div>' +
+    '<div class="times"><span class="cur">0:00</span><span class="remain">-5:00</span></div>';
+  container.appendChild(card);
+  cards.push({
+    root: card,
+    btn: card.querySelector(".play-btn"),
+    fill: card.querySelector(".progress-fill"),
+    bar: card.querySelector(".progress"),
+    cur: card.querySelector(".cur"),
+    remain: card.querySelector(".remain")
+  });
+
+  cards[i].btn.addEventListener("click", function () { toggle(i); });
+  cards[i].bar.addEventListener("click", function (ev) {
+    if (current !== i || !isFinite(audio.duration) || !audio.duration) return;
+    var rect = cards[i].bar.getBoundingClientRect();
+    var ratio = (ev.clientX - rect.left) / rect.width;
+    audio.currentTime = Math.max(0, Math.min(1, ratio)) * audio.duration;
+  });
+});
+
+function setCardState(i, playing) {
+  cards[i].root.classList.toggle("playing", playing);
+  cards[i].btn.setAttribute("aria-label",
+    TRACKS[i].title + (playing ? "を一時停止" : "を再生"));
+}
+
+function resetCard(i) {
+  setCardState(i, false);
+  cards[i].fill.style.width = "0%";
+  cards[i].cur.textContent = "0:00";
+  cards[i].remain.textContent = "-5:00";
+  cards[i].bar.setAttribute("aria-valuenow", "0");
+}
+
+function toggle(i) {
+  if (current === i) {
+    if (audio.paused) { audio.play(); setCardState(i, true); }
+    else { audio.pause(); setCardState(i, false); }
+    return;
+  }
+  if (current >= 0) resetCard(current);
+  current = i;
+  audio.src = TRACKS[i].src;
+  audio.play();
+  setCardState(i, true);
+}
+
+audio.addEventListener("timeupdate", function () {
+  if (current < 0 || !isFinite(audio.duration) || !audio.duration) return;
+  var pct = (audio.currentTime / audio.duration) * 100;
+  cards[current].fill.style.width = pct + "%";
+  cards[current].cur.textContent = fmt(audio.currentTime);
+  cards[current].remain.textContent = "-" + fmt(audio.duration - audio.currentTime);
+  cards[current].bar.setAttribute("aria-valuenow", String(Math.round(pct)));
+});
+audio.addEventListener("ended", function () {
+  if (current >= 0) resetCard(current);
+  current = -1;
+});
+audio.addEventListener("pause", function () {
+  if (current >= 0 && audio.ended !== true && audio.currentTime < (audio.duration || 0)) {
+    setCardState(current, false);
+  }
+});
+</script>
+</body>
+</html>
