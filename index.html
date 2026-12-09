@@ -177,23 +177,6 @@
   .scene p{margin:0;font-size:.86rem;color:var(--ink-soft);line-height:1.8;}
   @media (max-width:480px){.scenes{grid-template-columns:1fr;}}
 
-  /* ---------- 10min list ---------- */
-  .series-box{
-    margin-top:34px;background:var(--card);border:1px solid var(--line);border-radius:16px;
-    padding:24px 22px;
-  }
-  .series-box h3{margin:0 0 4px;font-size:1.15rem;font-weight:600;color:var(--brown-deep);}
-  .series-box .note{margin:0 0 16px;font-size:.86rem;color:var(--ink-soft);}
-  .series-list{
-    list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 28px;
-  }
-  .series-list li{
-    padding:9px 2px;border-bottom:1px dashed var(--line);font-size:.93rem;
-    display:flex;gap:10px;align-items:baseline;
-  }
-  .series-list .n{font-size:.75rem;color:var(--ink-soft);letter-spacing:.1em;flex:0 0 1.6em;}
-  @media (max-width:560px){.series-list{grid-template-columns:1fr;}}
-
   /* ---------- hotto switch card ---------- */
   .night-card{
     margin-top:34px;border-radius:18px;padding:30px 24px 28px;text-align:center;
@@ -210,6 +193,105 @@
   }
   .night-btn:active{background:rgba(227,185,111,.15);}
 
+  /* ---------- velvet echoes（大人の癒し時間） ---------- */
+  .velvet-card{
+    border-radius:18px;padding:34px 24px 30px;
+    background:linear-gradient(165deg,#2c2145 0%,#1c1430 55%,#150e26 100%);
+    color:#e8ddf2;border:1px solid #3d2f5e;
+    box-shadow:0 12px 30px rgba(28,20,48,.28);
+  }
+  .velvet-jacket{max-width:280px;margin:0 auto;}
+  .velvet-jacket img{
+    width:100%;height:auto;border-radius:12px;
+    border:1px solid rgba(217,164,143,.45);
+    box-shadow:0 10px 26px rgba(0,0,0,.4);
+  }
+  .velvet-card .latin{
+    display:block;text-align:center;margin-top:26px;
+    font-size:.78rem;letter-spacing:.42em;color:#c9a189;text-transform:uppercase;
+  }
+  .velvet-card h2{
+    margin:10px 0 0;text-align:center;font-size:1.6rem;font-weight:600;
+    letter-spacing:.1em;color:#f4ecdd;
+  }
+  .velvet-sub{
+    margin:8px 0 0;text-align:center;font-size:1rem;color:#d9bda6;letter-spacing:.08em;
+  }
+  .velvet-text{
+    margin:20px auto 0;max-width:32em;font-size:.93rem;line-height:1.95;color:#cfc3e0;
+  }
+  .velvet-text p{margin:0 0 1em;}
+  .velvet-text p:last-child{margin-bottom:0;}
+  .velvet-player{margin-top:26px;}
+  .velvet-playall-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:8px;}
+  .velvet-playall-btn{
+    display:inline-flex;align-items:center;justify-content:center;min-height:48px;
+    padding:10px 24px;border-radius:999px;cursor:pointer;
+    border:1.5px solid #d9a48f;background:#d9a48f;color:#241536;
+    font-size:.92rem;font-weight:600;letter-spacing:.05em;
+    box-shadow:0 4px 14px rgba(0,0,0,.35);
+  }
+  .velvet-playall-status{font-size:.85rem;color:#b7a8cf;}
+  .vtrack{
+    display:flex;align-items:center;gap:10px;padding:11px 2px;
+    border-bottom:1px dashed rgba(217,164,143,.28);
+  }
+  .vtrack .v-no{
+    flex:0 0 1.7em;font-size:.78rem;color:#a68fc4;letter-spacing:.08em;
+  }
+  .vtrack .v-main{flex:1;min-width:0;}
+  .v-title{
+    margin:0;font-size:1.02rem;line-height:1.5;color:#efe6f7;
+    font-family:"Cormorant Garamond",serif;letter-spacing:.08em;font-weight:600;
+  }
+  .v-title .v-jp{
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans",sans-serif;
+    font-size:.95rem;font-weight:500;letter-spacing:.06em;
+  }
+  .vtrack.playing .v-title{color:#eec39f;}
+  .v-progress{
+    height:4px;border-radius:2px;background:rgba(232,221,242,.18);overflow:hidden;margin-top:6px;
+  }
+  .v-fill{height:100%;width:0%;background:#d9a48f;border-radius:2px;}
+  .v-dur{
+    flex:0 0 auto;font-size:.75rem;color:#a68fc4;font-variant-numeric:tabular-nums;
+  }
+  .v-btn{
+    flex:0 0 auto;min-height:40px;padding:6px 15px;border-radius:999px;cursor:pointer;
+    border:1px solid #d9a48f;background:transparent;color:#eec39f;
+    font-size:.82rem;font-weight:600;letter-spacing:.04em;
+  }
+  .v-btn.on{background:#d9a48f;color:#241536;}
+  @media (max-width:480px){
+    .v-btn{padding:6px 11px;font-size:.78rem;}
+    .vtrack{gap:7px;}
+  }
+
+  /* ---------- 4グループ案内カード ---------- */
+  .groups-card{
+    border:1px solid var(--line);border-radius:18px;padding:30px 24px 28px;
+    background:var(--card);text-align:center;
+  }
+  .groups-card .latin{
+    display:block;font-size:.8rem;letter-spacing:.4em;color:var(--ink-soft);text-transform:uppercase;
+  }
+  .groups-card h3{
+    margin:10px 0 0;font-size:1.3rem;font-weight:600;letter-spacing:.06em;color:var(--brown-deep);
+  }
+  .groups-card p{
+    margin:14px auto 0;max-width:32em;font-size:.93rem;line-height:1.9;color:var(--ink-soft);
+  }
+  .groups-card .group-names{
+    margin-top:16px;font-size:.88rem;color:var(--brown);letter-spacing:.1em;line-height:2;
+  }
+  .groups-btn{
+    display:inline-flex;align-items:center;justify-content:center;min-height:52px;
+    margin-top:22px;padding:12px 30px;border-radius:999px;text-decoration:none;
+    border:1.5px solid var(--brown);color:var(--brown);font-size:.95rem;
+    font-weight:600;letter-spacing:.06em;
+  }
+  .groups-btn:active{background:var(--sand-soft);}
+
   /* ---------- healing ---------- */
   .album{
     background:var(--card);border:1px solid var(--line);border-radius:18px;
@@ -222,26 +304,89 @@
     margin:0;font-size:1.45rem;line-height:1.45;font-weight:600;color:var(--brown-deep);
   }
   .album-title .latin{display:block;font-size:1.05rem;letter-spacing:.18em;color:var(--ink-soft);margin-bottom:4px;}
-  .badge{
-    display:inline-block;margin-top:12px;font-size:.8rem;font-weight:700;letter-spacing:.1em;
-    color:var(--brown);border:1.5px solid var(--sand);border-radius:999px;padding:6px 16px;
-    background:var(--sand-soft);
-  }
   .album-body p{font-size:.95rem;}
   .use-chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px;padding:0;list-style:none;}
   .use-chips li{
     font-size:.83rem;background:var(--bg-soft);border-radius:999px;padding:7px 14px;color:var(--brown);
   }
-  .vol-box{
-    margin-top:22px;background:var(--bg-soft);border-radius:14px;padding:20px 18px;
+  /* ---------- album track player ---------- */
+  .album-player{margin-top:28px;}
+  .album-player h3{margin:0 0 6px;font-size:1.15rem;font-weight:600;color:var(--brown-deep);}
+  .album-player .note{margin:0 0 18px;font-size:.88rem;color:var(--ink-soft);}
+  .playall-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:10px;}
+  .playall-btn{
+    display:inline-flex;align-items:center;justify-content:center;min-height:48px;
+    padding:10px 24px;border-radius:999px;border:1.5px solid var(--brown);
+    background:var(--brown);color:#fdf6e3;font-size:.92rem;font-weight:600;
+    letter-spacing:.05em;cursor:pointer;box-shadow:0 4px 12px rgba(91,70,54,.22);
   }
-  .vol-box h3{margin:0 0 8px;font-size:1.02rem;font-weight:600;color:var(--brown-deep);}
-  .vol-box p{margin:0;font-size:.9rem;color:var(--ink-soft);}
-  .vol-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
-  .vol-chips span{
-    font-family:"Cormorant Garamond",serif;letter-spacing:.12em;font-size:.95rem;
-    border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 14px;color:var(--brown);
+  @media (prefers-color-scheme: dark){.playall-btn{color:#2c2115;}}
+  .playall-status{font-size:.85rem;color:var(--ink-soft);}
+  .atrack{
+    display:flex;align-items:center;gap:10px;padding:11px 2px;
+    border-bottom:1px dashed var(--line);
   }
+  .atrack .a-no{
+    flex:0 0 1.7em;font-size:.78rem;color:var(--ink-soft);letter-spacing:.08em;
+  }
+  .atrack .a-main{flex:1;min-width:0;}
+  .a-title{
+    margin:0;font-size:1.02rem;line-height:1.5;color:var(--brown-deep);
+    font-family:"Cormorant Garamond",serif;letter-spacing:.08em;font-weight:600;
+  }
+  .a-title .a-jp{
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans",sans-serif;
+    font-size:.8rem;font-weight:400;color:var(--ink-soft);letter-spacing:.03em;margin-left:8px;
+  }
+  .atrack.playing .a-title{color:var(--brown);}
+  .a-progress{
+    height:4px;border-radius:2px;background:var(--line);overflow:hidden;margin-top:6px;
+  }
+  .a-fill{height:100%;width:0%;background:var(--brown);border-radius:2px;}
+  .a-dur{
+    flex:0 0 auto;font-size:.75rem;color:var(--ink-soft);font-variant-numeric:tabular-nums;
+  }
+  .a-btn{
+    flex:0 0 auto;min-height:40px;padding:6px 15px;border-radius:999px;cursor:pointer;
+    border:1px solid var(--brown);background:transparent;color:var(--brown);
+    font-size:.82rem;font-weight:600;letter-spacing:.04em;
+  }
+  .a-btn.on{background:var(--brown);color:#fdf6e3;}
+  @media (prefers-color-scheme: dark){.a-btn.on{color:#2c2115;}}
+  @media (max-width:480px){
+    .a-btn{padding:6px 11px;font-size:.78rem;}
+    .atrack{gap:7px;}
+  }
+
+  /* ---------- groups jacket ---------- */
+  .groups-jacket{margin:24px auto 0;max-width:300px;}
+  .groups-jacket img{
+    width:100%;height:auto;border-radius:12px;border:1px solid var(--line);
+    box-shadow:0 8px 22px rgba(91,70,54,.16);
+  }
+  .groups-jacket figcaption{
+    margin-top:10px;font-size:.82rem;color:var(--ink-soft);letter-spacing:.06em;
+  }
+
+  /* ---------- sound logo player ---------- */
+  .logo-player{display:flex;align-items:center;gap:14px;margin-top:18px;}
+  .logo-play-btn{
+    flex:0 0 auto;width:52px;height:52px;min-height:52px;border-radius:50%;
+    border:none;background:var(--brown);color:#fdf6e3;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;padding:0;
+    box-shadow:0 4px 12px rgba(91,70,54,.25);
+  }
+  .logo-play-btn svg{width:22px;height:22px;fill:currentColor;}
+  .logo-play-btn .icon-pause{display:none;}
+  .logo-player.playing .logo-play-btn .icon-play{display:none;}
+  .logo-player.playing .logo-play-btn .icon-pause{display:block;}
+  .logo-player-info{flex:1;min-width:0;}
+  .logo-player-label{font-size:.9rem;font-weight:600;color:var(--brown-deep);}
+  .logo-progress{
+    height:4px;border-radius:2px;background:var(--line);overflow:hidden;margin-top:7px;
+  }
+  .logo-fill{height:100%;width:0%;background:var(--brown);border-radius:2px;}
+  .logo-time{font-size:.75rem;color:var(--ink-soft);font-variant-numeric:tabular-nums;}
 
   /* ---------- sound logo column ---------- */
   .logo-column{
@@ -298,8 +443,10 @@
     <p class="credit">Produced by <span class="latin">Yo-Fuji with A.I.R.</span><br />レーベル：selfeel music（SFM）</p>
     <nav class="hero-nav" aria-label="ページ内メニュー">
       <a href="#nature">自然音の部屋</a>
+      <a href="#velvet">大人の癒し時間</a>
       <a href="#healing">ヒーリング音楽</a>
       <a href="#soundlogo">サウンドロゴ</a>
+      <a href="#groups">ポピュラー音楽</a>
     </nav>
   </div>
 
@@ -336,30 +483,34 @@
       </div>
     </div>
 
-    <div class="series-box">
-      <h3 class="mincho">環境音シリーズ（10分バージョン）</h3>
-      <p class="note">1曲10分、全12曲のシリーズです。こちらはタイトルのご紹介のみとなります。</p>
-      <ul class="series-list">
-        <li><span class="n">01</span>小川のせせらぎ</li>
-        <li><span class="n">02</span>打ち寄せる静かな波</li>
-        <li><span class="n">03</span>小鳥たちのさえずり</li>
-        <li><span class="n">04</span>落ち着く焚き火</li>
-        <li><span class="n">05</span>秋の虫の音</li>
-        <li><span class="n">06</span>静かな雨音</li>
-        <li><span class="n">07</span>ホワイトノイズ</li>
-        <li><span class="n">08</span>水琴窟</li>
-        <li><span class="n">09</span>竹林のそよぎと風鈴</li>
-        <li><span class="n">10</span>ヒグラシの夕暮れ</li>
-        <li><span class="n">11</span>夜の森</li>
-        <li><span class="n">12</span>ピンクノイズ</li>
-      </ul>
-    </div>
-
     <div class="night-card">
       <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.2A8.8 8.8 0 0 1 9.8 3.4a.6.6 0 0 0-.8-.8 10.4 10.4 0 1 0 12.4 12.4.6.6 0 0 0-.8-.8z"/></svg>
       <h3 class="mincho">おやすみ前のほっとスイッチ</h3>
       <p>寝る前に開く、セルフィールの小さな夜のページです。深呼吸のガイドと、今日を労わる一言、そしてこちらの自然音で、一日をそっと締めくくります。</p>
-      <a class="night-btn" data-link="hottoSwitch" href="https://selfeel-2026.jimdofree.com/" target="_blank" rel="noopener">ほっとスイッチを開く</a>
+      <a class="night-btn" data-link="hottoSwitch" href="https://selfeelshinjuku.github.io/hot-switch/" target="_blank" rel="noopener">ほっとスイッチを開く</a>
+    </div>
+  </section>
+
+  <!-- ===== VELVET ECHOES ― 大人の癒し時間 ===== -->
+  <section id="velvet">
+    <div class="velvet-card">
+      <div class="velvet-jacket">
+        <img src="velvet-jacket.jpg" alt="ミニアルバム「VELVET ECHOES」のジャケット。深い藍色のベルベットの布地" loading="lazy" />
+      </div>
+      <span class="latin">Velvet Echoes</span>
+      <h2 class="mincho">大人の癒し時間</h2>
+      <p class="velvet-sub mincho">〜甘くロマンティックなひととき〜</p>
+      <div class="velvet-text">
+        <p>ほっとスイッチのお隣に、少しだけ趣の違う小さな部屋をご用意しました。「VELVET ECHOES」は、静かな夜に寄り添うアンビエントなミニアルバムです。</p>
+        <p>寄り添う二人の呼吸や鼓動をテーマに、ベルベットのようにやわらかく甘い音色で紡いだ全9曲。夜のくつろぎ時間や、大切な人と過ごす静かなひとときのおともにどうぞ。全9曲を曲の最後までお聴きいただけます。通して聴くと、およそ27分の小さな夜の旅です。</p>
+      </div>
+      <div class="velvet-player">
+        <div class="velvet-playall-row">
+          <button class="velvet-playall-btn" id="velvetPlayAllBtn" type="button">全曲を通して聴く</button>
+          <span class="velvet-playall-status" id="velvetPlayAllStatus" aria-live="polite"></span>
+        </div>
+        <div id="velvetTracks"></div>
+      </div>
     </div>
   </section>
 
@@ -380,7 +531,6 @@
           <span class="latin">HEALING &amp; NATURE SOUNDS</span>
           ヒーリング＆ネイチャーサウンズ
         </h3>
-        <span class="badge">配信準備中</span>
         <p>サロンの施術用BGMと自然音を一枚にまとめた、selfeel music のアルバムです。やわらかなメロディと自然の音が重なり合い、空間の空気を静かに整えてくれるような一枚を目指しました。</p>
         <p>こんな場所や時間に寄り添う音楽です。</p>
         <ul class="use-chips">
@@ -389,16 +539,18 @@
           <li>ショップ入口の雰囲気づくりに</li>
           <li>おうちでのくつろぎ時間に</li>
         </ul>
-        <p>最初から最後まで通して聴くのも、気に入った1曲を繰り返して聴くのも。お店やお部屋の「いつもの音」として、長く寄り添えたらうれしいです。配信の準備が整いましたら、このページでお知らせします。</p>
+        <p>最初から最後まで通して聴くのも、気に入った1曲を繰り返して聴くのも。お店やお部屋の「いつもの音」として、長く寄り添えたらうれしいです。</p>
       </div>
     </div>
 
-    <div class="vol-box">
-      <h3 class="mincho">サロンの施術用BGM ― HEALING MUSIC VOL.1〜4</h3>
-      <p>セルフィール新宿の施術用BGMとして制作した、ヒーリング音楽のシリーズです。クリスタルボウルやチベットベルの響き、波や小川の自然音を重ねたアンビエントな音楽を、VOL.1からVOL.4までの4作にまとめました。</p>
-      <div class="vol-chips" aria-hidden="true">
-        <span>VOL.1</span><span>VOL.2</span><span>VOL.3</span><span>VOL.4</span>
+    <div class="album-player">
+      <h3 class="mincho">全曲試聴 ― HEALING &amp; NATURE SOUNDS</h3>
+      <p class="note">全30曲を、1曲30秒の試聴でお聴きいただけます。「フル」とついた4曲は、曲の最後までお聴きいただけます。26〜30の自然音5曲は、「自然音の部屋」で5分バージョンをそのままお聴きいただけます。</p>
+      <div class="playall-row">
+        <button class="playall-btn" id="playAllBtn" type="button">全曲の試聴を通して聴く</button>
+        <span class="playall-status" id="playAllStatus" aria-live="polite"></span>
       </div>
+      <div id="albumTracks"></div>
     </div>
   </section>
 
@@ -414,7 +566,33 @@
       <div>
         <h3 class="mincho">セルフィールのサウンドロゴ</h3>
         <p>小鳥のさえずりに、透き通ったグラスチャイムの響きを重ねた、10秒ほどの小さな音のロゴがあります。人の声は入れず、朝の光のような清らかさだけを残しました。セルフィールの音楽や動画のはじまりに、そっと鳴る音です。耳にしたときは、「あ、セルフィールだ」と思い出していただけたらうれしいです。</p>
+        <div class="logo-player" id="logoPlayer">
+          <button class="logo-play-btn" id="logoPlayBtn" type="button" aria-label="サウンドロゴを再生">
+            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a.8.8 0 0 0 1.2.7l10-6.5a.8.8 0 0 0 0-1.4l-10-6.5A.8.8 0 0 0 8 5.5z"/></svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.4a.6.6 0 0 1 .6.6v12.8a.6.6 0 0 1-.6.6H7a.6.6 0 0 1-.6-.6V5.6A.6.6 0 0 1 7 5zm6.6 0H17a.6.6 0 0 1 .6.6v12.8a.6.6 0 0 1-.6.6h-3.4a.6.6 0 0 1-.6-.6V5.6a.6.6 0 0 1 .6-.6z"/></svg>
+          </button>
+          <div class="logo-player-info">
+            <span class="logo-player-label">サウンドロゴを聴く</span>
+            <div class="logo-progress"><div class="logo-fill" id="logoFill"></div></div>
+            <span class="logo-time" id="logoTime">0:10</span>
+          </div>
+        </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ===== ポピュラー音楽への案内 ===== -->
+  <section id="groups">
+    <div class="groups-card">
+      <span class="latin">Four Groups</span>
+      <h3 class="mincho">ポピュラー音楽</h3>
+      <p>selfeel music には、もうひとつの顔があります。AIと一緒に作った、架空のアーティスト4グループの音楽です。こちらは藤永の完全な趣味のページで、クリスマスアルバム「Christmas Magic」と、4グループ合同アルバム「THE GRAND SHOWCASE」は、全曲お聴きいただけます。静かな音の世界とはまた違う、にぎやかな一面も、よかったら楽しんでいってくださいね。</p>
+      <p class="group-names latin">SF STELLAR MIRAGE ／ JACK the earth<br />PRISPOP ／ Nostalfee</p>
+      <figure class="groups-jacket">
+        <img src="showcase-jacket.jpg" alt="4グループ合同アルバム「THE GRAND SHOWCASE」のジャケット" loading="lazy" />
+        <figcaption>4グループ合同アルバム「THE GRAND SHOWCASE」</figcaption>
+      </figure>
+      <a class="groups-btn" data-link="fourGroups" href="https://selfeelshinjuku.github.io/selfeel-pops/" target="_blank" rel="noopener">ポピュラー音楽のページへ</a>
     </div>
   </section>
 
@@ -437,17 +615,21 @@
 </main>
 
 <audio id="audio" preload="none"></audio>
+<audio id="albumAudio" preload="none"></audio>
+<audio id="velvetAudio" preload="none"></audio>
+<audio id="logoAudio" preload="none" src="sound-logo.m4a"></audio>
 
 <script>
 /* =========================================================
    リンク設定 ― 差し替えはこの1か所だけ
-   hottoSwitch は「おやすみ前のほっとスイッチ」の公開先が
-   決まったら、そのURLに書き換えてください。
+   hottoSwitch は「おやすみ前のほっとスイッチ」(hot-switch)、
+   fourGroups は「ポピュラー音楽」(selfeel-pops) へのリンクです。
    ========================================================= */
 var LINKS = {
   salon: "https://selfeel-2026.jimdofree.com/",
   reserve: "https://selfeelshinjuku.github.io/yoyaku2/",
-  hottoSwitch: "https://selfeel-2026.jimdofree.com/"
+  hottoSwitch: "https://selfeelshinjuku.github.io/hot-switch/",
+  fourGroups: "https://selfeelshinjuku.github.io/selfeel-pops/"
 };
 document.querySelectorAll("[data-link]").forEach(function (el) {
   var key = el.getAttribute("data-link");
@@ -537,6 +719,7 @@ function resetCard(i) {
 }
 
 function toggle(i) {
+  if (window.__stopAlbumPlayers) window.__stopAlbumPlayers();
   if (current === i) {
     if (audio.paused) { audio.play(); setCardState(i, true); }
     else { audio.pause(); setCardState(i, false); }
@@ -564,6 +747,386 @@ audio.addEventListener("ended", function () {
 audio.addEventListener("pause", function () {
   if (current >= 0 && audio.ended !== true && audio.currentTime < (audio.duration || 0)) {
     setCardState(current, false);
+  }
+});
+</script>
+
+<script>
+/* =========================================================
+   HEALING & NATURE SOUNDS ― 全曲試聴プレーヤー
+   全30曲に30秒の試聴、4曲（01・10・18・25）にフルを用意。
+   自然音プレーヤーとは同時に鳴らないよう相互に止め合う。
+   ========================================================= */
+var ALBUM = [
+  { no: "01", title: "Bright Morning", dur: "2:50", full: true },
+  { no: "02", title: "Cosmos", dur: "2:57" },
+  { no: "03", title: "Shore Stone", dur: "2:56" },
+  { no: "04", title: "Forest Mist", dur: "2:52" },
+  { no: "05", title: "Leaf Light", dur: "2:32" },
+  { no: "06", title: "Glass Sky", dur: "2:47" },
+  { no: "07", title: "Milky Way", dur: "2:55" },
+  { no: "08", title: "Golden Canopy", dur: "2:56" },
+  { no: "09", title: "Slow River", dur: "2:47" },
+  { no: "10", title: "Sleeping Sea", dur: "2:50", full: true },
+  { no: "11", title: "Crystal Dusk", dur: "2:53" },
+  { no: "12", title: "Still Rings", dur: "2:57" },
+  { no: "13", title: "Before Dawn", dur: "2:54" },
+  { no: "14", title: "After the Dream", dur: "2:56" },
+  { no: "15", title: "Sunrise River", dur: "2:50" },
+  { no: "16", title: "Night Waters", dur: "2:52" },
+  { no: "17", title: "Ocean Breath", dur: "2:50" },
+  { no: "18", title: "Under the Stars", dur: "2:57", full: true },
+  { no: "19", title: "Silent Trees", dur: "2:36" },
+  { no: "20", title: "Evening Tide", dur: "3:00" },
+  { no: "21", title: "Soft Glow", dur: "2:32" },
+  { no: "22", title: "Sun Path", dur: "2:55" },
+  { no: "23", title: "Last Bell", dur: "2:55" },
+  { no: "24", title: "Fading Moon", dur: "2:53" },
+  { no: "25", title: "Deep Blue", dur: "2:51", full: true },
+  { no: "26", title: "Stream and Birds", jp: "小川のせせらぎと小鳥のさえずり", dur: "5:00" },
+  { no: "27", title: "Birdsong", jp: "小鳥たちのさえずり", dur: "5:00" },
+  { no: "28", title: "Clear Water", jp: "小川のせせらぎ", dur: "5:00" },
+  { no: "29", title: "Gentle Waves", jp: "打ち寄せる静かな波", dur: "5:00" },
+  { no: "30", title: "Water Harp", jp: "水琴窟", dur: "5:00" }
+];
+
+var albumAudio = document.getElementById("albumAudio");
+var logoAudio = document.getElementById("logoAudio");
+var albumBox = document.getElementById("albumTracks");
+var aRows = [];
+var aCur = -1;          /* 再生中の行番号（0始まり） */
+var aMode = "";         /* "short" | "full" */
+var playAll = false;
+
+function afmt(sec) {
+  if (!isFinite(sec) || sec < 0) sec = 0;
+  var m = Math.floor(sec / 60);
+  var s = Math.floor(sec % 60);
+  return m + ":" + (s < 10 ? "0" : "") + s;
+}
+
+ALBUM.forEach(function (t, i) {
+  var row = document.createElement("div");
+  row.className = "atrack";
+  var html =
+    '<span class="a-no latin">' + t.no + '</span>' +
+    '<div class="a-main">' +
+      '<p class="a-title">' + t.title +
+        (t.jp ? '<span class="a-jp">' + t.jp + '</span>' : '') +
+      '</p>' +
+      '<div class="a-progress"><div class="a-fill"></div></div>' +
+    '</div>' +
+    '<span class="a-dur">' + t.dur + '</span>' +
+    '<button class="a-btn a-btn-short" type="button" aria-label="' + t.title + ' の試聴を再生">試聴</button>';
+  if (t.full) {
+    html += '<button class="a-btn a-btn-full" type="button" aria-label="' + t.title + ' をフルで再生">フル</button>';
+  }
+  row.innerHTML = html;
+  albumBox.appendChild(row);
+  var rec = {
+    root: row,
+    fill: row.querySelector(".a-fill"),
+    durEl: row.querySelector(".a-dur"),
+    shortBtn: row.querySelector(".a-btn-short"),
+    fullBtn: row.querySelector(".a-btn-full")
+  };
+  aRows.push(rec);
+  rec.shortBtn.addEventListener("click", function () { aToggle(i, "short"); });
+  if (rec.fullBtn) rec.fullBtn.addEventListener("click", function () { aToggle(i, "full"); });
+});
+
+function stopNaturePlayer() {
+  if (typeof audio !== "undefined" && audio) {
+    audio.pause();
+    if (typeof current !== "undefined" && current >= 0 && typeof resetCard === "function") {
+      resetCard(current);
+      current = -1;
+    }
+  }
+}
+
+function aResetRow(i) {
+  var r = aRows[i];
+  if (!r) return;
+  r.root.classList.remove("playing");
+  r.fill.style.width = "0%";
+  r.durEl.textContent = ALBUM[i].dur;
+  r.shortBtn.classList.remove("on");
+  r.shortBtn.textContent = "試聴";
+  if (r.fullBtn) { r.fullBtn.classList.remove("on"); r.fullBtn.textContent = "フル"; }
+}
+
+function aSetPlayingUI() {
+  var r = aRows[aCur];
+  if (!r) return;
+  r.root.classList.add("playing");
+  var btn = aMode === "full" ? r.fullBtn : r.shortBtn;
+  if (btn) { btn.classList.add("on"); btn.textContent = "一時停止"; }
+}
+
+function playAllUI() {
+  var btn = document.getElementById("playAllBtn");
+  var st = document.getElementById("playAllStatus");
+  if (playAll) {
+    btn.textContent = "通し試聴を止める";
+    st.textContent = aCur >= 0 ? "試聴を通して再生中 ― " + (aCur + 1) + " / 30曲目" : "";
+  } else {
+    btn.textContent = "全曲の試聴を通して聴く";
+    st.textContent = "";
+  }
+}
+
+function aPlay(i, mode) {
+  stopNaturePlayer();
+  stopLogoPlayer();
+  if (window.__stopVelvetPlayer) window.__stopVelvetPlayer();
+  if (aCur >= 0 && aCur !== i) aResetRow(aCur);
+  aCur = i;
+  aMode = mode;
+  albumAudio.src = mode === "full"
+    ? "heal-" + ALBUM[i].no + ".m4a"
+    : "heal-" + ALBUM[i].no + "-short.m4a";
+  albumAudio.play();
+  aResetRow(i);
+  aSetPlayingUI();
+  playAllUI();
+}
+
+function aToggle(i, mode) {
+  if (aCur === i && aMode === mode) {
+    if (albumAudio.paused) { albumAudio.play(); aSetPlayingUI(); }
+    else { albumAudio.pause(); }
+    if (playAll && albumAudio.paused) { playAll = false; playAllUI(); }
+    return;
+  }
+  if (playAll && mode !== "short") { playAll = false; }
+  aPlay(i, mode);
+  playAllUI();
+}
+
+function stopAlbumPlayer() {
+  albumAudio.pause();
+  if (aCur >= 0) aResetRow(aCur);
+  aCur = -1;
+  aMode = "";
+  playAll = false;
+  playAllUI();
+}
+
+document.getElementById("playAllBtn").addEventListener("click", function () {
+  if (playAll) { stopAlbumPlayer(); return; }
+  playAll = true;
+  aPlay(0, "short");
+});
+
+albumAudio.addEventListener("timeupdate", function () {
+  if (aCur < 0 || !isFinite(albumAudio.duration) || !albumAudio.duration) return;
+  var pct = (albumAudio.currentTime / albumAudio.duration) * 100;
+  aRows[aCur].fill.style.width = pct + "%";
+  aRows[aCur].durEl.textContent = afmt(albumAudio.currentTime) + " / " + afmt(albumAudio.duration);
+});
+albumAudio.addEventListener("pause", function () {
+  if (aCur < 0 || albumAudio.ended) return;
+  var r = aRows[aCur];
+  var btn = aMode === "full" ? r.fullBtn : r.shortBtn;
+  if (btn) { btn.classList.remove("on"); btn.textContent = aMode === "full" ? "フル" : "試聴"; }
+});
+albumAudio.addEventListener("ended", function () {
+  var finished = aCur;
+  if (finished >= 0) aResetRow(finished);
+  if (playAll && aMode === "short" && finished >= 0 && finished < ALBUM.length - 1) {
+    aPlay(finished + 1, "short");
+  } else {
+    aCur = -1;
+    aMode = "";
+    playAll = false;
+    playAllUI();
+  }
+});
+
+/* ---------- サウンドロゴ プレーヤー ---------- */
+var logoPlayer = document.getElementById("logoPlayer");
+var logoBtn = document.getElementById("logoPlayBtn");
+var logoFill = document.getElementById("logoFill");
+var logoTime = document.getElementById("logoTime");
+
+function stopLogoPlayer() {
+  if (!logoAudio.paused) logoAudio.pause();
+  logoAudio.currentTime = 0;
+  logoPlayer.classList.remove("playing");
+  logoBtn.setAttribute("aria-label", "サウンドロゴを再生");
+  logoFill.style.width = "0%";
+  logoTime.textContent = "0:10";
+}
+logoBtn.addEventListener("click", function () {
+  if (!logoAudio.paused) { stopLogoPlayer(); return; }
+  stopNaturePlayer();
+  stopAlbumPlayer();
+  if (window.__stopVelvetPlayer) window.__stopVelvetPlayer();
+  logoAudio.currentTime = 0;
+  logoAudio.play();
+  logoPlayer.classList.add("playing");
+  logoBtn.setAttribute("aria-label", "サウンドロゴを停止");
+});
+logoAudio.addEventListener("timeupdate", function () {
+  if (!isFinite(logoAudio.duration) || !logoAudio.duration) return;
+  logoFill.style.width = (logoAudio.currentTime / logoAudio.duration) * 100 + "%";
+  logoTime.textContent = afmt(logoAudio.currentTime) + " / " + afmt(logoAudio.duration);
+});
+logoAudio.addEventListener("ended", stopLogoPlayer);
+
+/* 自然音プレーヤーが動き始めたら、こちらを止める */
+window.__stopAlbumPlayers = function () {
+  stopAlbumPlayer();
+  stopLogoPlayer();
+  if (window.__stopVelvetPlayer) window.__stopVelvetPlayer();
+};
+</script>
+
+<script>
+/* =========================================================
+   VELVET ECHOES ― 大人の癒し時間プレーヤー
+   全9曲を曲の最後まで再生。通し再生にも対応。
+   他のプレーヤーとは同時に鳴らないよう相互に止め合う。
+   ========================================================= */
+var VELVET = [
+  { no: "01", title: "Velvet Breath", dur: "2:58" },
+  { no: "02", title: "Held in Softness", dur: "2:57" },
+  { no: "03", title: "Between Two Heartbeats", dur: "3:00" },
+  { no: "04", title: "Between Our Breaths", dur: "2:58" },
+  { no: "05", title: "重なる呼吸", jp: true, dur: "3:01" },
+  { no: "06", title: "Breath Between Heartbeats", dur: "2:59" },
+  { no: "07", title: "Between Heartbeats", dur: "2:55" },
+  { no: "08", title: "Beneath the Indigo", dur: "2:59" },
+  { no: "09", title: "Between These Walls", dur: "2:58" }
+];
+
+var velvetAudio = document.getElementById("velvetAudio");
+var velvetBox = document.getElementById("velvetTracks");
+var vRows = [];
+var vCur = -1;
+var vPlayAll = false;
+
+VELVET.forEach(function (t, i) {
+  var row = document.createElement("div");
+  row.className = "vtrack";
+  row.innerHTML =
+    '<span class="v-no latin">' + t.no + '</span>' +
+    '<div class="v-main">' +
+      '<p class="v-title">' + (t.jp ? '<span class="v-jp">' + t.title + '</span>' : t.title) + '</p>' +
+      '<div class="v-progress"><div class="v-fill"></div></div>' +
+    '</div>' +
+    '<span class="v-dur">' + t.dur + '</span>' +
+    '<button class="v-btn" type="button" aria-label="' + t.title + ' を再生">再生</button>';
+  velvetBox.appendChild(row);
+  var rec = {
+    root: row,
+    fill: row.querySelector(".v-fill"),
+    durEl: row.querySelector(".v-dur"),
+    btn: row.querySelector(".v-btn")
+  };
+  vRows.push(rec);
+  rec.btn.addEventListener("click", function () { vToggle(i); });
+});
+
+function vfmt(sec) {
+  if (!isFinite(sec) || sec < 0) sec = 0;
+  var m = Math.floor(sec / 60);
+  var s = Math.floor(sec % 60);
+  return m + ":" + (s < 10 ? "0" : "") + s;
+}
+
+function vResetRow(i) {
+  var r = vRows[i];
+  if (!r) return;
+  r.root.classList.remove("playing");
+  r.fill.style.width = "0%";
+  r.durEl.textContent = VELVET[i].dur;
+  r.btn.classList.remove("on");
+  r.btn.textContent = "再生";
+}
+
+function vSetPlayingUI() {
+  var r = vRows[vCur];
+  if (!r) return;
+  r.root.classList.add("playing");
+  r.btn.classList.add("on");
+  r.btn.textContent = "一時停止";
+}
+
+function vPlayAllUI() {
+  var btn = document.getElementById("velvetPlayAllBtn");
+  var st = document.getElementById("velvetPlayAllStatus");
+  if (vPlayAll) {
+    btn.textContent = "通し再生を止める";
+    st.textContent = vCur >= 0 ? "通して再生中 ― " + (vCur + 1) + " / 9曲目" : "";
+  } else {
+    btn.textContent = "全曲を通して聴く";
+    st.textContent = "";
+  }
+}
+
+function vPlay(i) {
+  stopNaturePlayer();
+  stopAlbumPlayer();
+  stopLogoPlayer();
+  if (vCur >= 0 && vCur !== i) vResetRow(vCur);
+  vCur = i;
+  velvetAudio.src = "velvet-" + VELVET[i].no + ".m4a";
+  velvetAudio.play();
+  vResetRow(i);
+  vSetPlayingUI();
+  vPlayAllUI();
+}
+
+function vToggle(i) {
+  if (vCur === i) {
+    if (velvetAudio.paused) { velvetAudio.play(); vSetPlayingUI(); }
+    else { velvetAudio.pause(); }
+    if (vPlayAll && velvetAudio.paused) { vPlayAll = false; vPlayAllUI(); }
+    return;
+  }
+  vPlayAll = false;
+  vPlay(i);
+  vPlayAllUI();
+}
+
+function stopVelvetPlayer() {
+  velvetAudio.pause();
+  if (vCur >= 0) vResetRow(vCur);
+  vCur = -1;
+  vPlayAll = false;
+  vPlayAllUI();
+}
+window.__stopVelvetPlayer = stopVelvetPlayer;
+
+document.getElementById("velvetPlayAllBtn").addEventListener("click", function () {
+  if (vPlayAll) { stopVelvetPlayer(); return; }
+  vPlayAll = true;
+  vPlay(0);
+});
+
+velvetAudio.addEventListener("timeupdate", function () {
+  if (vCur < 0 || !isFinite(velvetAudio.duration) || !velvetAudio.duration) return;
+  var pct = (velvetAudio.currentTime / velvetAudio.duration) * 100;
+  vRows[vCur].fill.style.width = pct + "%";
+  vRows[vCur].durEl.textContent = vfmt(velvetAudio.currentTime) + " / " + vfmt(velvetAudio.duration);
+});
+velvetAudio.addEventListener("pause", function () {
+  if (vCur < 0 || velvetAudio.ended) return;
+  var r = vRows[vCur];
+  r.btn.classList.remove("on");
+  r.btn.textContent = "再生";
+});
+velvetAudio.addEventListener("ended", function () {
+  var finished = vCur;
+  if (finished >= 0) vResetRow(finished);
+  if (vPlayAll && finished >= 0 && finished < VELVET.length - 1) {
+    vPlay(finished + 1);
+  } else {
+    vCur = -1;
+    vPlayAll = false;
+    vPlayAllUI();
   }
 });
 </script>
