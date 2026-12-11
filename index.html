@@ -502,7 +502,7 @@
       <p class="velvet-sub mincho">〜甘くロマンティックなひととき〜</p>
       <div class="velvet-text">
         <p>ほっとスイッチのお隣に、少しだけ趣の違う小さな部屋をご用意しました。「VELVET ECHOES」は、静かな夜に寄り添うアンビエントなミニアルバムです。</p>
-        <p>寄り添う二人の呼吸や鼓動をテーマに、ベルベットのようにやわらかく甘い音色で紡いだ全9曲。夜のくつろぎ時間や、大切な人と過ごす静かなひとときのおともにどうぞ。全9曲を曲の最後までお聴きいただけます。通して聴くと、およそ27分の小さな夜の旅です。</p>
+        <p>寄り添う二人の呼吸や鼓動をテーマに、ベルベットのようにやわらかく甘い音色で紡いだ全9曲。夜のくつろぎ時間や、大切な人と過ごす静かなひとときのおともにどうぞ。全9曲を曲の最後までお聴きいただけます。途中の曲からでも、そこから最後まで通して流れます。通して聴くと、およそ27分の小さな夜の旅です。</p>
       </div>
       <div class="velvet-player">
         <div class="velvet-playall-row">
@@ -545,7 +545,7 @@
 
     <div class="album-player">
       <h3 class="mincho">全曲試聴 ― HEALING &amp; NATURE SOUNDS</h3>
-      <p class="note">全30曲を、1曲30秒の試聴でお聴きいただけます。「フル」とついた4曲は、曲の最後までお聴きいただけます。26〜30の自然音5曲は、「自然音の部屋」で5分バージョンをそのままお聴きいただけます。</p>
+      <p class="note">全30曲を、1曲30秒の試聴でお聴きいただけます。「フル」とついた4曲は、曲の最後までお聴きいただけます。「フル」から聴き始めると、そこからアルバムの最後まで通して流れます（フルのない曲は試聴でつながります）。26〜30の自然音5曲は、「自然音の部屋」で5分バージョンをそのままお聴きいただけます。</p>
       <div class="playall-row">
         <button class="playall-btn" id="playAllBtn" type="button">全曲の試聴を通して聴く</button>
         <span class="playall-status" id="playAllStatus" aria-live="polite"></span>
@@ -741,6 +741,8 @@ audio.addEventListener("timeupdate", function () {
   cards[current].bar.setAttribute("aria-valuenow", String(Math.round(pct)));
 });
 audio.addEventListener("ended", function () {
+  /* 途中の曲からでも、そこから最後まで連続再生 */
+  if (current >= 0 && current < TRACKS.length - 1) { toggle(current + 1); return; }
   if (current >= 0) resetCard(current);
   current = -1;
 });
@@ -796,7 +798,8 @@ var albumBox = document.getElementById("albumTracks");
 var aRows = [];
 var aCur = -1;          /* 再生中の行番号（0始まり） */
 var aMode = "";         /* "short" | "full" */
-var playAll = false;
+var playAll = false;    /* 試聴の通し再生中かどうか */
+var aFullCont = false;  /* フル再生をアルバム最後まで連続させるかどうか */
 
 function afmt(sec) {
   if (!isFinite(sec) || sec < 0) sec = 0;
@@ -867,7 +870,10 @@ function aSetPlayingUI() {
 function playAllUI() {
   var btn = document.getElementById("playAllBtn");
   var st = document.getElementById("playAllStatus");
-  if (playAll) {
+  if (aFullCont) {
+    btn.textContent = "通し再生を止める";
+    st.textContent = aCur >= 0 ? "通して再生中 ― " + (aCur + 1) + " / 30曲目" : "";
+  } else if (playAll) {
     btn.textContent = "通し試聴を止める";
     st.textContent = aCur >= 0 ? "試聴を通して再生中 ― " + (aCur + 1) + " / 30曲目" : "";
   } else {
@@ -894,12 +900,17 @@ function aPlay(i, mode) {
 
 function aToggle(i, mode) {
   if (aCur === i && aMode === mode) {
-    if (albumAudio.paused) { albumAudio.play(); aSetPlayingUI(); }
-    else { albumAudio.pause(); }
+    if (albumAudio.paused) {
+      if (mode === "full") aFullCont = true;
+      albumAudio.play(); aSetPlayingUI(); playAllUI();
+    } else { albumAudio.pause(); }
     if (playAll && albumAudio.paused) { playAll = false; playAllUI(); }
     return;
   }
-  if (playAll && mode !== "short") { playAll = false; }
+  /* フルは、その曲からアルバム最後まで連続再生（フルが無い曲は試聴でつなぐ）。
+     試聴は従来どおり（通し試聴中だけ連続）。 */
+  if (mode === "full") { aFullCont = true; playAll = false; }
+  else { aFullCont = false; }
   aPlay(i, mode);
   playAllUI();
 }
@@ -910,12 +921,14 @@ function stopAlbumPlayer() {
   aCur = -1;
   aMode = "";
   playAll = false;
+  aFullCont = false;
   playAllUI();
 }
 
 document.getElementById("playAllBtn").addEventListener("click", function () {
-  if (playAll) { stopAlbumPlayer(); return; }
+  if (playAll || aFullCont) { stopAlbumPlayer(); return; }
   playAll = true;
+  aFullCont = false;
   aPlay(0, "short");
 });
 
@@ -934,12 +947,15 @@ albumAudio.addEventListener("pause", function () {
 albumAudio.addEventListener("ended", function () {
   var finished = aCur;
   if (finished >= 0) aResetRow(finished);
-  if (playAll && aMode === "short" && finished >= 0 && finished < ALBUM.length - 1) {
+  if (aFullCont && finished >= 0 && finished < ALBUM.length - 1) {
+    aPlay(finished + 1, ALBUM[finished + 1].full ? "full" : "short");
+  } else if (playAll && aMode === "short" && finished >= 0 && finished < ALBUM.length - 1) {
     aPlay(finished + 1, "short");
   } else {
     aCur = -1;
     aMode = "";
     playAll = false;
+    aFullCont = false;
     playAllUI();
   }
 });
@@ -1081,12 +1097,12 @@ function vPlay(i) {
 
 function vToggle(i) {
   if (vCur === i) {
-    if (velvetAudio.paused) { velvetAudio.play(); vSetPlayingUI(); }
+    if (velvetAudio.paused) { vPlayAll = true; velvetAudio.play(); vSetPlayingUI(); vPlayAllUI(); }
     else { velvetAudio.pause(); }
-    if (vPlayAll && velvetAudio.paused) { vPlayAll = false; vPlayAllUI(); }
     return;
   }
-  vPlayAll = false;
+  /* 途中の曲からでも、そこから最後まで連続再生 */
+  vPlayAll = true;
   vPlay(i);
   vPlayAllUI();
 }
@@ -1129,6 +1145,267 @@ velvetAudio.addEventListener("ended", function () {
     vPlayAllUI();
   }
 });
+</script>
+<style>
+/* 反応の記録：いいねボタン */
+.rt-like{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;
+  border:1px solid var(--line,rgba(150,130,105,.5));border-radius:999px;
+  background:var(--card,rgba(255,255,255,.08));color:var(--ink-soft,#7a6650);
+  font:inherit;font-size:.85rem;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rt-like .rt-heart{font-size:1rem;line-height:1;color:#c9b8a3;transition:color .2s,transform .2s}
+.rt-like:active .rt-heart{transform:scale(1.25)}
+.rt-like.rt-liked{color:#c2503c;border-color:rgba(217,108,44,.55)}
+.rt-like.rt-liked .rt-heart{color:#e05a4e}
+.rt-like-count{font-variant-numeric:tabular-nums}
+.rt-like-count:empty{display:none}
+.atrack,.vtrack{flex-wrap:wrap}
+.atrack .rt-like,.vtrack .rt-like{margin-left:auto}
+.track-info .rt-like{margin-top:10px}
+</style>
+<!-- rt-reaction-tracking -->
+<script>
+(function () {
+"use strict";
+
+/* ===== 反応の記録（閲覧・再生・いいね・反応）=====
+   数だけを記録します。個人情報は送りません。
+   送信に失敗してもページの動きには影響しません。 */
+var RT_URL = "https://script.google.com/macros/s/AKfycbwjqPciyK083tSIHRThsHAlGMXj3nI42kS1mHvuTkOpS_eGZCA6yJPuhFi0HkbxIWlVSw/exec";
+var RT_PAGE = "ヒーリング音楽";
+function rtSend(kind, target) {
+  try {
+    var body = JSON.stringify({ type: "event", page: RT_PAGE, kind: kind, target: target || "" });
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon(RT_URL, new Blob([body], { type: "text/plain" }));
+    } else {
+      fetch(RT_URL, { method: "POST", mode: "no-cors",
+        headers: { "Content-Type": "text/plain" }, body: body }).catch(function () {});
+    }
+  } catch (e) { /* 記録できなくても何もしない */ }
+}
+rtSend("view", "");
+
+/* --- いいねボタン --- */
+function rtLikeBtn(title) {
+  var key = "rt-like:" + RT_PAGE + ":" + title;
+  var btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "rt-like";
+  btn.setAttribute("aria-label", title + " にいいね");
+  btn.innerHTML = '<span class="rt-heart" aria-hidden="true">\u2665</span>' +
+    '<span>いいね</span><span class="rt-like-count"></span>';
+  var liked = false;
+  try { liked = localStorage.getItem(key) === "1"; } catch (e) {}
+  if (liked) btn.classList.add("rt-liked");
+  btn.addEventListener("click", function () {
+    if (btn.classList.contains("rt-liked")) return;
+    btn.classList.add("rt-liked");
+    try { localStorage.setItem(key, "1"); } catch (e) {}
+    var c = btn.querySelector(".rt-like-count");
+    var n = parseInt(c.textContent, 10);
+    if (isFinite(n)) c.textContent = String(n + 1);
+    rtSend("like", title);
+  });
+  btn._rtTitle = title;
+  return btn;
+}
+function rtLoadLikeCounts() {
+  fetch(RT_URL + "?action=counts").then(function (r) { return r.json(); }).then(function (data) {
+    var likes = (data && data.likes) || {};
+    document.querySelectorAll(".rt-like").forEach(function (btn) {
+      var n = likes[btn._rtTitle];
+      if (typeof n === "number") btn.querySelector(".rt-like-count").textContent = String(n);
+    });
+  }).catch(function () { /* 件数が取れなければボタンだけ表示 */ });
+}
+
+
+/* 再生中の曲（対象は「アーティスト名｜曲名」） */
+function _rtState() {
+  var artist = "Yo-Fuji with A.I.R.";
+  if (typeof vCur !== "undefined" && vCur >= 0 && VELVET[vCur]) {
+    return { key: "velvet:" + vCur, target: artist + "｜" + VELVET[vCur].title,
+             playing: !velvetAudio.paused && !velvetAudio.ended,
+             pos: velvetAudio.currentTime || 0, ended: !!velvetAudio.ended };
+  }
+  if (typeof aCur !== "undefined" && aCur >= 0 && ALBUM[aCur]) {
+    return { key: "album:" + aCur, target: artist + "｜" + ALBUM[aCur].title,
+             playing: !albumAudio.paused && !albumAudio.ended,
+             pos: albumAudio.currentTime || 0, ended: !!albumAudio.ended };
+  }
+  if (typeof current !== "undefined" && current >= 0 && TRACKS[current]) {
+    return { key: "nature:" + current, target: artist + "｜" + TRACKS[current].title,
+             playing: !audio.paused && !audio.ended,
+             pos: audio.currentTime || 0, ended: !!audio.ended };
+  }
+  return null;
+}
+var _rtAudios = [document.getElementById("audio"),
+                 document.getElementById("albumAudio"),
+                 document.getElementById("velvetAudio")];
+
+/* 曲の再生を記録（10秒聴いた時点で1回。再開・シークでは二重に数えない） */
+var RT_PLAY_SEC = 10;
+var _rtSess = null; /* {key,target,listened,sent,wasPlaying,lastT,lastPos} */
+function _rtFinalize(now) {
+  if (!_rtSess) return;
+  if (_rtSess.wasPlaying) {
+    _rtSess.listened += Math.max(0, (now - _rtSess.lastT) / 1000);
+    _rtSess.wasPlaying = false;
+  }
+  _rtSess.lastT = now;
+  if (!_rtSess.sent && _rtSess.listened >= RT_PLAY_SEC) {
+    _rtSess.sent = true;
+    rtSend("play", _rtSess.target);
+  }
+}
+function _rtTick() {
+  try {
+    var now = Date.now();
+    var st = _rtState();
+    if (!st || !st.key) { _rtFinalize(now); _rtSess = null; return; }
+    if (_rtSess && _rtSess.key !== st.key) { _rtFinalize(now); _rtSess = null; }
+    if (!_rtSess) {
+      _rtSess = { key: st.key, target: st.target, listened: 0, sent: false,
+                  wasPlaying: false, lastT: now, lastPos: st.pos || 0 };
+    }
+    /* 送信済みの曲を最初から聴き直したら、新しい再生として数える */
+    if (_rtSess.sent && st.playing && (st.pos || 0) < 2 && _rtSess.lastPos > 5) {
+      _rtSess.listened = 0; _rtSess.sent = false; _rtSess.wasPlaying = false; _rtSess.lastT = now;
+    }
+    if (_rtSess.wasPlaying) {
+      _rtSess.listened += Math.max(0, (now - _rtSess.lastT) / 1000);
+    }
+    _rtSess.lastT = now;
+    _rtSess.lastPos = st.pos || 0;
+    _rtSess.wasPlaying = !!st.playing;
+    if (!_rtSess.sent && _rtSess.listened >= RT_PLAY_SEC) {
+      _rtSess.sent = true;
+      rtSend("play", _rtSess.target);
+    }
+    if (st.ended) { _rtFinalize(now); _rtSess = null; }
+  } catch (e) { /* 記録できなくても再生には影響しない */ }
+}
+setInterval(_rtTick, 250);
+_rtAudios.forEach(function (a) {
+  if (a && a.addEventListener) {
+    a.addEventListener("play", _rtTick);
+    a.addEventListener("pause", _rtTick);
+    a.addEventListener("ended", _rtTick);
+  }
+});
+
+/* 各曲にいいねボタン */
+document.querySelectorAll(".track").forEach(function (card, i) {
+  var info = card.querySelector(".track-info");
+  if (info && TRACKS[i]) info.appendChild(rtLikeBtn(TRACKS[i].title));
+});
+document.querySelectorAll(".atrack").forEach(function (row, i) {
+  if (ALBUM[i]) row.appendChild(rtLikeBtn(ALBUM[i].title));
+});
+document.querySelectorAll(".vtrack").forEach(function (row, i) {
+  if (VELVET[i]) row.appendChild(rtLikeBtn(VELVET[i].title));
+});
+rtLoadLikeCounts();
+
+})();
+</script>
+
+<style>
+/* SNSシェアボタン */
+.rt-share{max-width:36em;margin:44px auto 8px;padding:24px 20px 20px;text-align:center}
+.rt-share p{margin:0 0 16px;font-size:.95rem;line-height:2;opacity:.85}
+.rt-share-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.rt-share-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:48px;padding:9px 22px;border-radius:999px;font:inherit;font-size:.95rem;
+  font-weight:700;letter-spacing:.03em;cursor:pointer;text-decoration:none;
+  -webkit-tap-highlight-color:transparent;transition:transform .15s,opacity .2s;
+  border:1.5px solid var(--line,var(--card-border,rgba(150,130,105,.5)));
+  background:var(--card,rgba(255,255,255,.08));color:inherit}
+.rt-share-btn:active{transform:scale(.96)}
+.rt-share-main{border-color:var(--sand,#e3b96f);background:var(--sand-soft,rgba(227,185,111,.18))}
+.rt-share-line{border-color:rgba(6,199,85,.55);color:#06a34a}
+.rt-share-x{border-color:rgba(120,120,120,.55)}
+</style>
+<!-- rt-share-buttons -->
+<script>
+(function () {
+"use strict";
+
+/* ===== SNSシェアボタン ===== */
+var SHARE_TEXT = "自然音とヒーリング音楽のページ。ほっとしたい時間にどうぞ";
+var SHARE_URL = "https://selfeelshinjuku.github.io/selfeel-music/";
+var SHARE_TITLE = "ヒーリング音楽｜selfeel music";
+
+var box = document.createElement("div");
+box.className = "rt-share";
+box.innerHTML =
+  "<p>よかったら、シェアしてね。</p>" +
+  '<div class="rt-share-btns">' +
+    '<button type="button" class="rt-share-btn rt-share-main">シェアする</button>' +
+    '<a class="rt-share-btn rt-share-line" target="_blank" rel="noopener" href="' +
+      "https://social-plugins.line.me/lineit/share?url=" + encodeURIComponent(SHARE_URL) +
+      '">LINE</a>' +
+    '<a class="rt-share-btn rt-share-x" target="_blank" rel="noopener" href="' +
+      "https://twitter.com/intent/tweet?text=" + encodeURIComponent(SHARE_TEXT) +
+      "&url=" + encodeURIComponent(SHARE_URL) +
+      '">X</a>' +
+  "</div>";
+
+var anchor = document.querySelector("footer");
+if (anchor && anchor.parentNode) {
+  anchor.parentNode.insertBefore(box, anchor);
+} else {
+  document.body.appendChild(box);
+}
+
+var mainBtn = box.querySelector(".rt-share-main");
+mainBtn.addEventListener("click", function () {
+  if (navigator.share) {
+    navigator.share({ title: SHARE_TITLE, text: SHARE_TEXT, url: SHARE_URL })
+      .catch(function () { /* キャンセル時は何もしない */ });
+    return;
+  }
+  /* 共有シートが無い環境ではリンクコピー */
+  var done = function () {
+    mainBtn.textContent = "コピーしました";
+    setTimeout(function () { mainBtn.textContent = "シェアする"; }, 2000);
+  };
+  var text = SHARE_TEXT + " " + SHARE_URL;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(function () {});
+  } else {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); done(); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+});
+
+})();
+</script>
+
+<!-- 先頭に戻るボタン（常時表示・半透明） -->
+<style>
+.rt-topbtn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:999;width:48px;height:48px;border-radius:50%;border:1px solid rgba(227,185,111,.55);background:rgba(255,253,246,.72);color:#5b4636;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.14);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);padding:0;-webkit-tap-highlight-color:transparent}
+.rt-topbtn:active{transform:scale(.94)}
+.rt-topbtn svg{width:22px;height:22px;display:block}
+</style>
+<button type="button" class="rt-topbtn" id="rtTopBtn" aria-label="先頭に戻る" title="先頭に戻る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg></button>
+<script>
+(function(){
+  var b=document.getElementById("rtTopBtn");
+  if(!b)return;
+  b.addEventListener("click",function(){
+    var reduce=false;
+    try{reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){}
+    window.scrollTo({top:0,behavior:reduce?"auto":"smooth"});
+  });
+})();
 </script>
 </body>
 </html>
