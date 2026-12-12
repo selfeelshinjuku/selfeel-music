@@ -462,7 +462,8 @@
       <p>まずは5分バージョンの5曲を、ここでそのままお聴きいただけます。気になる音の再生ボタンを押してみてください。</p>
     </div>
 
-    <div id="tracks"></div>
+    <button type="button" class="fold-btn" aria-expanded="true" aria-controls="tracks" data-open="true" data-open-label="自然音の曲リストを開く（全5曲）" data-close-label="曲リストを閉じる"><span class="fold-label">曲リストを閉じる</span><span class="fold-arrow" aria-hidden="true">▲</span></button>
+        <div id="tracks" class="fold-body"></div>
 
     <div class="scenes">
       <div class="scene">
@@ -509,7 +510,8 @@
           <button class="velvet-playall-btn" id="velvetPlayAllBtn" type="button">全曲を通して聴く</button>
           <span class="velvet-playall-status" id="velvetPlayAllStatus" aria-live="polite"></span>
         </div>
-        <div id="velvetTracks"></div>
+        <button type="button" class="fold-btn" aria-expanded="false" aria-controls="velvetTracks" data-open="false" data-open-with="velvetPlayAllBtn" data-open-label="曲リストを開く（全9曲）" data-close-label="曲リストを閉じる"><span class="fold-label">曲リストを開く（全9曲）</span><span class="fold-arrow" aria-hidden="true">▼</span></button>
+        <div id="velvetTracks" class="fold-body" hidden></div>
       </div>
     </div>
   </section>
@@ -550,7 +552,8 @@
         <button class="playall-btn" id="playAllBtn" type="button">全曲の試聴を通して聴く</button>
         <span class="playall-status" id="playAllStatus" aria-live="polite"></span>
       </div>
-      <div id="albumTracks"></div>
+      <button type="button" class="fold-btn" aria-expanded="false" aria-controls="albumTracks" data-open="false" data-open-with="playAllBtn" data-open-label="曲リストを開く（全30曲）" data-close-label="曲リストを閉じる"><span class="fold-label">曲リストを開く（全30曲）</span><span class="fold-arrow" aria-hidden="true">▼</span></button>
+        <div id="albumTracks" class="fold-body" hidden></div>
     </div>
   </section>
 
@@ -1404,6 +1407,41 @@ mainBtn.addEventListener("click", function () {
     var reduce=false;
     try{reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){}
     window.scrollTo({top:0,behavior:reduce?"auto":"smooth"});
+  });
+})();
+</script>
+
+<!-- 曲リスト折りたたみ（2026-12-11） -->
+<style>
+.fold-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;margin:18px 0 4px;padding:12px 20px;border-radius:999px;border:1px solid var(--brown);background:var(--sand-soft);color:var(--brown-deep);font-family:inherit;font-size:.95rem;font-weight:700;letter-spacing:.06em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fold-btn:active{transform:scale(.98)}
+.fold-btn .fold-arrow{font-size:.8rem;line-height:1}
+.velvet-card .fold-btn{border-color:rgba(227,185,111,.65);background:rgba(227,185,111,.14);color:#f3e3bd}
+.fold-body[hidden]{display:none}
+</style>
+
+<script>
+(function(){
+  function setFold(btn, body, open){
+    body.hidden = !open;
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    var label = btn.querySelector(".fold-label");
+    var arrow = btn.querySelector(".fold-arrow");
+    if(label) label.textContent = open ? btn.getAttribute("data-close-label") : btn.getAttribute("data-open-label");
+    if(arrow) arrow.textContent = open ? "\u25B2" : "\u25BC";
+  }
+  document.querySelectorAll(".fold-btn").forEach(function(btn){
+    var body = document.getElementById(btn.getAttribute("aria-controls"));
+    if(!body) return;
+    setFold(btn, body, btn.getAttribute("data-open") === "true");
+    btn.addEventListener("click", function(){
+      setFold(btn, body, body.hidden);
+    });
+    var opener = btn.getAttribute("data-open-with");
+    if(opener){
+      var ob = document.getElementById(opener);
+      if(ob) ob.addEventListener("click", function(){ setFold(btn, body, true); });
+    }
   });
 })();
 </script>
